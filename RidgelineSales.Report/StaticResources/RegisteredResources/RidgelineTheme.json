@@ -1,0 +1,19 @@
+{
+  "name": "Ridgeline",
+  "dataColors": [
+    "#1F4E79",
+    "#E07B39",
+    "#4C9F70",
+    "#8E6BB8",
+    "#C44E52",
+    "#3A9AB8",
+    "#B8860B",
+    "#7F7F7F"
+  ],
+  "foreground": "#252423",
+  "background": "#FFFFFF",
+  "tableAccent": "#1F4E79",
+  "good": "#4C9F70",
+  "bad": "#C44E52",
+  "neutral": "#B8860B"
+}

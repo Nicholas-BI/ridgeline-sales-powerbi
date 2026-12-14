@@ -1,0 +1,7 @@
+/// Folder that holds the CSV files, ending in a backslash. Set it once with
+/// Transform data > Edit parameters, or run scripts/Set-DataFolder.ps1.
+expression DataFolder = "C:\PowerBI\ridgeline-sales-powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+

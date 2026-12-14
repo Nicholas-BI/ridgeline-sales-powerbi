@@ -1,0 +1,97 @@
+/// Invoiced sales, one row per invoice line. Credit memos (Invoice Type = CM) carry
+/// negative amounts, so sums are net. Lines whose order was missing in the ERP were
+/// quarantined upstream and are not here.
+table 'Invoice Lines'
+
+	column 'Invoice Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Invoice Number
+
+	column 'Invoice Line'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Invoice Line
+
+	column 'Invoice Date'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// INV for an invoice, CM for a credit memo.
+	column 'Invoice Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Invoice Type
+
+	column 'Order Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Order Number
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+	column 'Part Number'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Part Number
+
+	/// The rep on the sales order. Commission is paid to this rep.
+	column 'Rep Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Rep Code
+
+	column 'Ship Qty'
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Ship Qty
+
+	column 'Invoice Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: sum
+		sourceColumn: Invoice Amount
+
+	column 'Invoice Cost'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: sum
+		sourceColumn: Invoice Cost
+
+	partition 'Invoice Lines' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Invoice Lines.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Invoice Number", Int64.Type}, {"Invoice Line", Int64.Type}, {"Invoice Date", type date},
+				        {"Invoice Type", type text}, {"Order Number", Int64.Type}, {"Customer Key", Int64.Type},
+				        {"Part Number", type text}, {"Rep Code", type text}, {"Ship Qty", type number},
+				        {"Invoice Amount", Currency.Type}, {"Invoice Cost", Currency.Type}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

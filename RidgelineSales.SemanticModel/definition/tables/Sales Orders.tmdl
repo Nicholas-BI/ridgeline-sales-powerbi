@@ -1,0 +1,94 @@
+/// Booked sales orders, one row per order line, duplicates removed upstream.
+/// Cancelled orders stay in the table and the order measures leave them out.
+table 'Sales Orders'
+
+	column 'Order Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Order Number
+
+	column 'Order Line'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Order Line
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+	column 'Part Number'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Part Number
+
+	column 'Rep Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Rep Code
+
+	column 'PO Number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PO Number
+
+	/// Open, Closed or Cancelled.
+	column 'Order Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Order Status
+
+	column 'Order Qty'
+		dataType: double
+		isHidden
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Order Qty
+
+	column 'Unit Price'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.0000
+		summarizeBy: none
+		sourceColumn: Unit Price
+
+	column 'Order Amount'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: sum
+		sourceColumn: Order Amount
+
+	partition 'Sales Orders' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Sales Orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Order Number", Int64.Type}, {"Order Line", Int64.Type}, {"Order Date", type date},
+				        {"Customer Key", Int64.Type}, {"Part Number", type text}, {"Rep Code", type text},
+				        {"PO Number", type text}, {"Order Status", type text}, {"Order Qty", type number},
+				        {"Unit Price", Currency.Type}, {"Order Amount", Currency.Type}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

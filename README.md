@@ -1,0 +1,111 @@
+# Ridgeline Sales: a Power BI sales and commission report
+
+A complete Power BI project for a made-up industrial distributor, saved in Power BI's text-based **PBIP** format so every part of it can be read and reviewed in Git: the star-schema semantic model (TMDL), 52 documented DAX measures, row-level security, and a four-page report (PBIR).
+
+All of the data is made up. Ridgeline Supply, its customers, parts and reps don't exist.
+
+## What it shows
+
+| Page | What a sales manager gets from it |
+|---|---|
+| Executive overview | Revenue year to date against the same days last year, rolling 12-month gross profit and margin, customers at risk, revenue by month, product group and region, booked against invoiced by quarter |
+| Trends and margin | Rolling 12-month revenue and gross profit, monthly margin against the rolling margin, a month-by-month matrix with prior year, change, book-to-bill and a 3-month average |
+| Customers | Active customers, revenue per customer, top-10 concentration, revenue by state, and a ranked customer table with YTD change, margin, price realization and days since the last order |
+| Rep commission | Commission year to date, commission ready to pay against commission on hold (reps missing from the CRM roster), clawback from credit memos, and a rep scorecard |
+
+## The model
+
+A star schema with two fact tables at different grains sharing four conformed dimensions:
+
+```
+                 Date ─────────────┐
+                  │                │
+ Customer ── Invoice Lines      Sales Orders ── Customer
+ Product  ──      │                │        ── Product
+ Sales Rep ─      └── (measures) ──┘        ── Sales Rep
+```
+
+| Table | Rows | Grain |
+|---|---|---|
+| Invoice Lines | 9,077 | one invoice or credit memo line (net revenue, cost, list value) |
+| Sales Orders | 9,312 | one order line, with status (open, shipped, cancelled) |
+| Customer | 140 | customer, with state and sales region |
+| Product | 85 | part number, with product group, standard cost and list price |
+| Sales Rep | 8 | rep, region, commission rate and whether the rep is on the CRM roster |
+| Date | 730 | calendar 2025 to 2026, marked as the date table, with a Year > Quarter > Month > Date hierarchy |
+
+All eight relationships are single-direction, many-to-one. Keys, raw amounts and helper columns are hidden, implicit measures are turned off, and every measure has a description and a display folder, so the field list reads like a product, not a database.
+
+## DAX highlights
+
+The measures live in one `_Measures` table, in seven folders: Revenue and Margin, Orders, Time Intelligence, Customers, Commission, Product Mix and Report Labels.
+
+- **Honest year-over-year.** The data stops on Nov 30, 2026, so "last year to date" stops on Nov 30, 2025, not Dec 31. Otherwise every YTD comparison late in the year looks like a decline.
+
+  ```dax
+  Revenue PYTD =
+  VAR LastSale = [Last Sale Date]
+  VAR LastSalePriorYear = EDATE ( LastSale, -12 )
+  RETURN
+      CALCULATE (
+          [Revenue],
+          DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ),
+          'Date'[Date] <= LastSalePriorYear
+      )
+  ```
+
+- **Rolling 12 months that never show a partial year.** `Revenue Rolling 12M` and `Gross Profit Rolling 12M` end at the last sale, not at the end of the calendar, and return blank until a full 12 months exist.
+- **Customers at risk.** Customers who bought in the 12 months before the period end but not in the last 90 days, using set logic:
+
+  ```dax
+  Customers at Risk =
+  VAR PeriodEnd = MIN ( MAX ( 'Date'[Date] ), [Last Sale Date] )
+  VAR Buyers12M = CALCULATETABLE ( VALUES ( 'Invoice Lines'[Customer Key] ),
+      DATESINPERIOD ( 'Date'[Date], PeriodEnd, -12, MONTH ), 'Invoice Lines'[Invoice Type] = "INV" )
+  VAR Buyers90D = CALCULATETABLE ( VALUES ( 'Invoice Lines'[Customer Key] ),
+      DATESINPERIOD ( 'Date'[Date], PeriodEnd, -90, DAY ), 'Invoice Lines'[Invoice Type] = "INV" )
+  RETURN COUNTROWS ( EXCEPT ( Buyers12M, Buyers90D ) )
+  ```
+
+- **Commission at the right grain.** Each rep has their own rate, so commission is summed rep by rep instead of multiplying a total by an average rate. Credit memos reduce gross profit, and `Commission Clawback` shows how much they took back. `Commission Ready` and `Commission on Hold` split it by whether the rep matches the CRM roster, the kind of check a payroll team asks for.
+- **Also included:** margin and margin change in points, price realization against list, book-to-bill, cancel rate, open order value, QTD and MTD, a 3-month moving average, a dense customer rank, top-10 share, and product mix shares.
+
+## Row-level security
+
+Two example roles, which you can try with **Modeling > View as**:
+
+- **Sales Rep (own data):** `'Sales Rep'[Rep Email] = USERPRINCIPALNAME()`. Each rep sees only their own sales and orders.
+- **Great Lakes Region:** `'Sales Rep'[Rep Region] = "Great Lakes"`. A regional manager's view.
+
+## How to open it
+
+You need Power BI Desktop on Windows. If your version still lists them under **File > Options and settings > Options > Preview features**, turn on "Power BI Project (.pbip) save option" and "Store reports using enhanced metadata format (PBIR)".
+
+1. Clone or download the repo.
+2. Point the model at the `data` folder. Either run `.\scripts\Set-DataFolder.ps1` in PowerShell with Power BI Desktop closed, or open the project and set the folder under **Transform data > Edit parameters**. It must end in a backslash.
+3. Open `RidgelineSales.pbip` and press **Refresh**.
+4. Compare the cards with [docs/expected-values.md](docs/expected-values.md), which were worked out from the CSVs with DuckDB, independently of the DAX.
+
+## What was checked, and how
+
+- `python scripts/validate.py` parses every JSON file, validates the report files against Microsoft's published PBIR JSON schemas, checks that every table, column and measure a visual uses exists in the model, and checks that every measure has a description and a display folder.
+- `dotnet run --project tools/TmdlCheck -- RidgelineSales.SemanticModel/definition` loads the model with Microsoft's own TMDL reader (Microsoft.AnalysisServices), lists tables, relationships and roles, and runs the model's own validation. It also round-trips the model back to TMDL.
+- `python scripts/expected_values.py` recomputes the headline numbers from the CSVs.
+
+These checks don't run DAX or Power Query, so the final proof is a Refresh in Power BI Desktop.
+
+## Where the data came from
+
+`scripts/export_from_pipeline.py` exports the CSVs from the warehouse built by a companion data pipeline project (made-up ERP and CRM extracts loaded into DuckDB). `scripts/build_report.py` writes the report pages, so the layout is code too and can be regenerated.
+
+## Repo layout
+
+```
+RidgelineSales.pbip                  open this in Power BI Desktop
+RidgelineSales.SemanticModel/        the model in TMDL: tables, measures, relationships, roles
+RidgelineSales.Report/               the report in PBIR: pages, visuals, theme
+data/                                the made-up CSVs
+docs/expected-values.md              numbers to check the report against
+scripts/                             export, report builder, validation, Set-DataFolder.ps1
+tools/TmdlCheck/                     small .NET tool that loads the model with Microsoft's TMDL reader
+```

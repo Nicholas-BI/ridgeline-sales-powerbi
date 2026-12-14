@@ -1,0 +1,32 @@
+relationship 'Invoice Lines to Date'
+	fromColumn: 'Invoice Lines'.'Invoice Date'
+	toColumn: Date.Date
+
+relationship 'Invoice Lines to Customer'
+	fromColumn: 'Invoice Lines'.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 'Invoice Lines to Product'
+	fromColumn: 'Invoice Lines'.'Part Number'
+	toColumn: Product.'Part Number'
+
+relationship 'Invoice Lines to Sales Rep'
+	fromColumn: 'Invoice Lines'.'Rep Code'
+	toColumn: 'Sales Rep'.'Rep Code'
+
+relationship 'Sales Orders to Date'
+	fromColumn: 'Sales Orders'.'Order Date'
+	toColumn: Date.Date
+
+relationship 'Sales Orders to Customer'
+	fromColumn: 'Sales Orders'.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 'Sales Orders to Product'
+	fromColumn: 'Sales Orders'.'Part Number'
+	toColumn: Product.'Part Number'
+
+relationship 'Sales Orders to Sales Rep'
+	fromColumn: 'Sales Orders'.'Rep Code'
+	toColumn: 'Sales Rep'.'Rep Code'
+

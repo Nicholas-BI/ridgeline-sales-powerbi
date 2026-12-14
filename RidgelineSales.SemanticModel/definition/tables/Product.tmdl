@@ -1,0 +1,52 @@
+/// Parts from the ERP part master.
+table Product
+
+	column 'Part Number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Part Number
+
+	column Description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Description
+
+	column 'Product Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product Group
+
+	column 'Standard Cost'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: Standard Cost
+
+	column 'List Price'
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		summarizeBy: none
+		sourceColumn: List Price
+
+	column 'Unit of Measure'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Unit of Measure
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Part Number", type text}, {"Description", type text}, {"Product Group", type text},
+				        {"Standard Cost", Currency.Type}, {"List Price", Currency.Type}, {"Unit of Measure", type text}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,9 @@
+Rep Code,Rep Name,Rep Email,Rep Region,Commission Rate,In CRM Roster
+HOUSE,House Account,sales@ridgelinesupply.example,House,0.00,true
+R01,Dana Whitfield,dana.whitfield@ridgelinesupply.example,Ohio,0.10,true
+R02,Marcus Okafor,marcus.okafor@ridgelinesupply.example,Ohio,0.10,true
+R03,Priya Raman,priya.raman@ridgelinesupply.example,Great Lakes,0.10,true
+R04,Tom Bielski,tom.bielski@ridgelinesupply.example,Ohio,0.10,true
+R05,Alicia Moreno,alicia.moreno@ridgelinesupply.example,Great Lakes,0.10,true
+R06,Grant Hollis,grant.hollis@ridgelinesupply.example,East,0.10,true
+R07,Unmapped rep R07,r07@ridgelinesupply.example,East,0.10,false

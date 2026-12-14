@@ -1,0 +1,141 @@
+Customer Key,Customer ID,Customer,City,State,Region,Terms,Assigned Rep Code,Customer Since
+1001,C10000,Maple Valley Assembly Inc.,Buffalo,NY,East,NET30,R07,2018-05-15
+1002,C10007,Westfield Machining Inc.,Mentor,OH,Ohio,NET45,R07,2024-03-15
+1003,C10014,Kingsley Tool & Die Inc.,Elyria,OH,Ohio,NET30,R07,2021-09-15
+1004,C10021,Redstone Fabrication Co.,Rockford,IL,Great Lakes,2%10NET30,R03,2024-11-15
+1005,C10028,Larkspur Industries Inc.,Toledo,OH,Ohio,NET30,R06,2019-08-07
+1006,C10035,Hollister Controls Corp.,Canton,OH,Ohio,NET30,R02,2019-04-29
+1007,C10042,Ironbridge Industries LLC,Grand Rapids,MI,Great Lakes,2%10NET30,HOUSE,2019-12-12
+1008,C10049,Cascade Tool & Die Inc.,Buffalo,NY,East,NET30,R02,2018-04-17
+1009,C10056,Larkspur Machining LLC,Canton,OH,Ohio,NET30,R04,2024-09-09
+1010,C10063,Summit Metal Works LLC,Flint,MI,Great Lakes,NET45,R01,2022-09-06
+1011,C10070,Ashford Castings LLC,Grand Rapids,MI,Great Lakes,NET30,R02,2023-01-20
+1012,C10077,Larkspur Metal Works LLC,Mansfield,OH,Ohio,NET30,R04,2022-04-01
+1013,C10084,Ironbridge Controls LLC,Elkhart,IN,Great Lakes,NET45,R05,2020-07-30
+1014,C10091,Oakmont Fabrication LLC,Rockford,IL,Great Lakes,2%10NET30,R03,2023-09-08
+1015,C10098,Fairhaven Machining Inc.,Mentor,OH,Ohio,NET45,R04,2022-03-16
+1016,C10105,Harbor Point Machining Inc.,Erie,PA,East,NET30,R02,2016-12-03
+1017,C10112,Harbor Point Tool & Die,Grand Rapids,MI,Great Lakes,NET45,R03,2021-05-05
+1018,C10119,Cedar Ridge Stamping Inc.,Youngstown,OH,Ohio,2%10NET30,R01,2023-05-13
+1019,C10126,Kingsley Controls Corp.,Toledo,OH,Ohio,NET30,R05,2021-06-02
+1020,C10133,Glenwood Industries Corp.,Youngstown,OH,Ohio,NET45,R04,2017-01-11
+1021,C10140,Ironbridge Stamping,Louisville,KY,Ohio,NET30,R03,2017-05-20
+1022,C10147,Granite Industries Corp.,Buffalo,NY,East,NET45,HOUSE,2023-07-22
+1023,C10154,Granite Metal Works,Toledo,OH,Ohio,NET30,R01,2024-11-19
+1024,C10161,Bramble Machining,Elyria,OH,Ohio,NET30,R06,2021-01-16
+1025,C10168,Westfield Hydraulics LLC,Canton,OH,Ohio,NET30,R03,2022-12-30
+1026,C10175,Kingsley Castings Inc.,Erie,PA,East,NET30,R06,2022-09-03
+1027,C10182,Granite Precision Inc.,Rockford,IL,Great Lakes,NET30,R03,2017-06-06
+1028,C10189,Harbor Point Precision LLC,Pittsburgh,PA,East,2%10NET30,R04,2022-12-24
+1029,C10196,Bramble Assembly Inc.,Mentor,OH,Ohio,NET45,R02,2018-10-09
+1030,C10203,Ironbridge Manufacturing Co.,Fort Wayne,IN,Great Lakes,2%10NET30,R01,2020-12-24
+1031,C10210,Twin Rivers Precision Corp.,Louisville,KY,Ohio,NET30,R04,2018-07-14
+1032,C10217,Copperline Plastics Co.,Akron,OH,Ohio,2%10NET30,R01,2017-02-12
+1033,C10224,Cedar Ridge Castings,Elyria,OH,Ohio,NET30,R04,2017-01-17
+1034,C10231,Ashford Welding LLC,Erie,PA,East,NET45,R04,2024-02-04
+1035,C10238,Ashford Fabrication,Fort Wayne,IN,Great Lakes,NET45,R04,2020-12-06
+1036,C10245,Harbor Point Plastics Corp.,Rockford,IL,Great Lakes,2%10NET30,R01,2020-02-22
+1037,C10252,Eastgate Castings Inc.,Grand Rapids,MI,Great Lakes,NET45,R01,2020-10-13
+1038,C10259,Prairie Electric Co.,Mansfield,OH,Ohio,NET30,R05,2024-08-06
+1039,C10266,Driftwood Stamping,Fort Wayne,IN,Great Lakes,NET30,R01,2017-08-07
+1040,C10273,Glenwood Machining Inc.,Grand Rapids,MI,Great Lakes,NET30,R02,2020-06-23
+1041,C10280,Cascade Assembly Inc.,Flint,MI,Great Lakes,2%10NET30,R06,2020-08-03
+1042,C10287,Eastgate Fabrication Inc.,Fort Wayne,IN,Great Lakes,2%10NET30,R06,2023-11-26
+1043,C10294,Pioneer Welding Co.,Elkhart,IN,Great Lakes,NET30,R06,2021-03-25
+1044,C10301,Bramble Tool & Die Co.,Youngstown,OH,Ohio,NET30,R06,2022-11-11
+1045,C10308,Bramble Plastics LLC,Fort Wayne,IN,Great Lakes,NET30,R03,2021-07-31
+1046,C10315,Cascade Welding Inc.,Louisville,KY,Ohio,NET30,R03,2024-04-04
+1047,C10322,Harbor Point Welding Co.,Flint,MI,Great Lakes,NET30,R02,2019-07-15
+1048,C10329,Prairie Welding LLC,Erie,PA,East,2%10NET30,R06,2024-04-12
+1049,C10336,Pioneer Industries Inc.,Waukesha,WI,Great Lakes,NET30,R03,2019-08-18
+1050,C10343,Blue Heron Metal Works LLC,Rockford,IL,Great Lakes,NET30,R06,2019-12-06
+1051,C10350,Twin Rivers Castings LLC,Youngstown,OH,Ohio,2%10NET30,R02,2022-02-20
+1052,C10357,Eastgate Metal Works LLC,Rockford,IL,Great Lakes,2%10NET30,R01,2018-02-27
+1053,C10364,Redstone Stamping Corp.,Grand Rapids,MI,Great Lakes,NET30,R02,2023-02-22
+1054,C10371,Pioneer Manufacturing Co.,Mansfield,OH,Ohio,NET45,R04,2021-05-24
+1055,C10378,Ashford Assembly Inc.,Fort Wayne,IN,Great Lakes,NET45,R02,2016-12-08
+1056,C10385,Hollister Assembly LLC,Elyria,OH,Ohio,NET30,R04,2019-11-18
+1057,C10392,Copperline Precision LLC,Buffalo,NY,East,NET45,R06,2021-11-17
+1058,C10399,Eastgate Manufacturing Corp.,Toledo,OH,Ohio,NET45,R06,2021-03-23
+1059,C10406,Ashford Stamping Corp.,Elkhart,IN,Great Lakes,NET30,R05,2017-09-08
+1060,C10413,Oakmont Castings Co.,Elyria,OH,Ohio,NET45,R06,2017-11-27
+1061,C10420,Harbor Point Hydraulics Co.,Rockford,IL,Great Lakes,NET30,R01,2020-07-11
+1062,C10427,Summit Hydraulics Inc.,Youngstown,OH,Ohio,2%10NET30,R02,2024-03-23
+1063,C10434,Oakmont Plastics,Louisville,KY,Ohio,NET30,R01,2020-08-01
+1064,C10441,Ironbridge Assembly Inc.,Fort Wayne,IN,Great Lakes,NET45,R01,2018-09-07
+1065,C10448,Larkspur Assembly LLC,Flint,MI,Great Lakes,2%10NET30,R06,2022-04-05
+1066,C10455,Eastgate Electric,Youngstown,OH,Ohio,NET30,R06,2019-12-07
+1067,C10462,Harbor Point Fabrication,Flint,MI,Great Lakes,NET30,R01,2022-12-04
+1068,C10469,Blue Heron Stamping Corp.,Rockford,IL,Great Lakes,2%10NET30,R05,2022-01-31
+1069,C10476,Northgate Electric Inc.,Elyria,OH,Ohio,2%10NET30,R01,2016-12-25
+1070,C10483,Northgate Metal Works Corp.,Elyria,OH,Ohio,NET45,R03,2017-03-12
+1071,C10490,Riverbend Metal Works Co.,Rockford,IL,Great Lakes,2%10NET30,R02,2020-04-16
+1072,C10497,Ashford Precision Co.,Elkhart,IN,Great Lakes,2%10NET30,R05,2017-05-08
+1073,C10504,Twin Rivers Assembly Inc.,Youngstown,OH,Ohio,2%10NET30,R01,2019-06-30
+1074,C10511,Pioneer Metal Works LLC,Waukesha,WI,Great Lakes,NET45,R01,2022-12-16
+1075,C10518,Copperline Electric Co.,Buffalo,NY,East,NET30,R04,2023-11-10
+1076,C10525,Larkspur Manufacturing Inc.,Grand Rapids,MI,Great Lakes,NET45,R02,2021-11-21
+1077,C10532,Summit Welding LLC,Mansfield,OH,Ohio,2%10NET30,R02,2020-05-01
+1078,C10539,Pioneer Assembly Inc.,Buffalo,NY,East,2%10NET30,R02,2020-04-09
+1079,C10546,Cascade Fabrication Co.,Flint,MI,Great Lakes,2%10NET30,R04,2023-08-04
+1080,C10553,Redstone Plastics Corp.,Erie,PA,East,NET45,R04,2017-10-26
+1081,C10560,Driftwood Controls Co.,Pittsburgh,PA,East,NET45,R04,2018-08-03
+1082,C10567,Lakeshore Industries,Dayton,OH,Ohio,NET45,R04,2021-08-28
+1083,C10574,Harbor Point Industries,Elyria,OH,Ohio,2%10NET30,R01,2017-05-20
+1084,C10581,Eastgate Stamping Co.,Waukesha,WI,Great Lakes,2%10NET30,R01,2017-06-27
+1085,C10588,Eastgate Controls Inc.,Youngstown,OH,Ohio,NET45,R04,2022-02-03
+1086,C10595,Prairie Plastics,Pittsburgh,PA,East,NET30,R03,2020-04-17
+1087,C10602,Silver Creek Plastics Co.,Grand Rapids,MI,Great Lakes,2%10NET30,R06,2024-10-19
+1088,C10609,Kingsley Plastics Inc.,Grand Rapids,MI,Great Lakes,NET45,R06,2024-04-20
+1089,C10616,Fairhaven Stamping LLC,Erie,PA,East,2%10NET30,R04,2019-12-08
+1090,C10623,Granite Manufacturing Inc.,Flint,MI,Great Lakes,2%10NET30,R03,2024-03-31
+1091,C10630,Harbor Point Electric LLC,Fort Wayne,IN,Great Lakes,NET30,R02,2021-02-12
+1092,C10637,Silver Creek Welding Inc.,Canton,OH,Ohio,NET30,R04,2020-11-08
+1093,C10644,Blue Heron Controls LLC,Canton,OH,Ohio,2%10NET30,R06,2021-05-09
+1094,C10651,Cascade Precision Co.,Toledo,OH,Ohio,2%10NET30,R03,2023-12-13
+1095,C10658,Bramble Stamping Co.,Elyria,OH,Ohio,NET30,R04,2017-12-18
+1096,C10665,Prairie Stamping Corp.,Canton,OH,Ohio,2%10NET30,R02,2023-02-17
+1097,C10672,Blue Heron Plastics Inc.,Erie,PA,East,NET30,R04,2020-10-10
+1098,C10679,Northgate Controls LLC,Canton,OH,Ohio,NET30,R03,2021-04-06
+1099,C10686,Ashford Hydraulics Inc.,Louisville,KY,Ohio,2%10NET30,R04,2017-11-29
+1100,C10693,Cedar Ridge Metal Works,Akron,OH,Ohio,NET30,R05,2020-12-18
+1101,C10700,Oakmont Machining Inc.,Akron,OH,Ohio,NET45,R06,2024-07-12
+1102,C10707,Riverbend Stamping Corp.,Buffalo,NY,East,NET30,R02,2020-02-14
+1103,C10714,Summit Tool & Die Inc.,Fort Wayne,IN,Great Lakes,2%10NET30,R06,2023-05-06
+1104,C10721,Silver Creek Controls,Rockford,IL,Great Lakes,NET30,R03,2023-07-10
+1105,C10728,Hollister Castings Inc.,Erie,PA,East,NET30,R03,2018-02-08
+1106,C10735,Hollister Fabrication,Mansfield,OH,Ohio,2%10NET30,R03,2023-07-12
+1107,C10742,Eastgate Industries LLC,Canton,OH,Ohio,NET30,R06,2024-07-21
+1108,C10749,Pioneer Controls,Pittsburgh,PA,East,2%10NET30,R01,2022-10-03
+1109,C10756,Pioneer Precision LLC,Akron,OH,Ohio,NET30,R06,2021-03-26
+1110,C10763,Keystone Machining LLC,Dayton,OH,Ohio,NET30,R05,2020-08-04
+1111,C10770,Riverbend Industries,Toledo,OH,Ohio,2%10NET30,R01,2020-08-03
+1112,C10777,Bramble Controls LLC,Buffalo,NY,East,NET30,R05,2021-11-11
+1113,C10784,Glenwood Hydraulics Corp.,Mentor,OH,Ohio,NET30,R06,2023-05-03
+1114,C10791,Westfield Welding Corp.,Grand Rapids,MI,Great Lakes,NET45,R05,2024-11-29
+1115,C10798,Cedar Ridge Hydraulics Inc.,Toledo,OH,Ohio,NET30,R01,2017-05-01
+1116,C10805,Copperline Tool & Die LLC,Elkhart,IN,Great Lakes,NET30,R06,2020-04-12
+1117,C10812,Kingsley Fabrication LLC,Louisville,KY,Ohio,2%10NET30,R05,2022-12-23
+1118,C10819,Riverbend Electric,Akron,OH,Ohio,NET30,R06,2020-01-24
+1119,C10826,Copperline Fabrication LLC,Canton,OH,Ohio,NET30,R06,2024-08-09
+1120,C10833,Fairhaven Controls,Grand Rapids,MI,Great Lakes,NET45,R05,2017-01-22
+1121,C10840,Redstone Controls Inc.,Mansfield,OH,Ohio,NET30,R02,2021-11-13
+1122,C10847,Summit Plastics LLC,Louisville,KY,Ohio,NET30,R01,2024-09-23
+1123,C10854,Keystone Welding Co.,Dayton,OH,Ohio,NET30,R05,2017-12-12
+1124,C10861,Fairhaven Precision Inc.,Toledo,OH,Ohio,NET45,R01,2022-07-20
+1125,C10868,Fairhaven Assembly LLC,Grand Rapids,MI,Great Lakes,2%10NET30,R02,2023-06-13
+1126,C10875,Ashford Tool & Die Inc.,Flint,MI,Great Lakes,NET45,R02,2019-07-19
+1127,C10882,Pioneer Machining Inc.,Elyria,OH,Ohio,2%10NET30,R05,2018-09-29
+1128,C10889,Maple Valley Precision,Toledo,OH,Ohio,NET30,R03,2020-03-10
+1129,C10896,Keystone Manufacturing Corp.,Grand Rapids,MI,Great Lakes,2%10NET30,HOUSE,2021-07-24
+1130,C10903,Blue Heron Fabrication LLC,Youngstown,OH,Ohio,NET45,R05,2024-07-22
+1131,C10910,Blue Heron Castings Inc.,Akron,OH,Ohio,2%10NET30,R04,2018-07-12
+1132,C10917,Oakmont Welding LLC,Mansfield,OH,Ohio,NET30,R06,2021-05-20
+1133,C10924,Ironbridge Fabrication LLC,Rockford,IL,Great Lakes,NET30,R01,2020-07-30
+1134,C10931,Blue Heron Machining LLC,Elkhart,IN,Great Lakes,NET30,R03,2024-02-24
+1135,C10938,Granite Machining LLC,Pittsburgh,PA,East,NET45,R01,2017-05-22
+1136,C10945,Bramble Hydraulics,Elkhart,IN,Great Lakes,NET30,R02,2022-08-07
+1137,C10952,Juniper Welding Corp.,Mansfield,OH,Ohio,2%10NET30,R02,2026-11-04
+1138,C10959,Silver Creek Industries Co.,Erie,PA,East,NET45,R06,2026-11-08
+1139,C10966,Granite Tool & Die Inc.,Mentor,OH,Ohio,NET30,R04,2026-11-16
+1140,C10973,Ironbridge Machining LLC,Toledo,OH,Ohio,2%10NET30,R05,2026-11-11

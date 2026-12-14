@@ -1,0 +1,73 @@
+/// Customers from the ERP customer master (newest extract, cleaned upstream).
+table Customer
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+	column 'Customer ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column Customer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Customer
+
+	column City
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Terms
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Terms
+
+	/// The rep on the customer master. Commission follows the rep on each order instead,
+	/// so this is kept as an attribute and not related to the Sales Rep table.
+	column 'Assigned Rep Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Assigned Rep Code
+
+	column 'Customer Since'
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Customer Since
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Customer Key", Int64.Type}, {"Customer ID", type text}, {"Customer", type text},
+				        {"City", type text}, {"State", type text}, {"Region", type text}, {"Terms", type text},
+				        {"Assigned Rep Code", type text}, {"Customer Since", type date}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,9 @@
+/// Dynamic row-level security. A signed-in rep sees only the orders and invoices
+/// booked under their own rep code, matched on their sign-in email.
+/// Test it in Desktop with Modeling > View as > Other user, for example
+/// dana.whitfield@ridgelinesupply.example.
+role 'Sales Rep (own data)'
+	modelPermission: read
+
+	tablePermission 'Sales Rep' = 'Sales Rep'[Rep Email] = USERPRINCIPALNAME()
+

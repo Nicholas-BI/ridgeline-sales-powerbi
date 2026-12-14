@@ -1,0 +1,6 @@
+/// Static row-level security for a regional manager: only reps in the Great Lakes region.
+role 'Great Lakes Region'
+	modelPermission: read
+
+	tablePermission 'Sales Rep' = 'Sales Rep'[Rep Region] = "Great Lakes"
+

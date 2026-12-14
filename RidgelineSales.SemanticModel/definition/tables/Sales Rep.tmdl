@@ -1,0 +1,55 @@
+/// Sales reps as the ERP knows them, with their CRM email. Row-level security filters here.
+table 'Sales Rep'
+
+	column 'Rep Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rep Code
+
+	column 'Rep Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rep Name
+
+	/// Sign-in email. The dynamic security role compares it with USERPRINCIPALNAME().
+	column 'Rep Email'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Rep Email
+
+	column 'Rep Region'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rep Region
+
+	/// Share of invoiced gross profit paid as commission. House accounts earn nothing.
+	column 'Commission Rate'
+		dataType: double
+		isHidden
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: Commission Rate
+
+	/// False when the ERP rep code has no owner in the CRM. Commission for these is held.
+	column 'In CRM Roster'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		summarizeBy: none
+		sourceColumn: In CRM Roster
+
+	partition 'Sales Rep' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Sales Rep.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Rep Code", type text}, {"Rep Name", type text}, {"Rep Email", type text}, {"Rep Region", type text},
+				        {"Commission Rate", type number}, {"In CRM Roster", type logical}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

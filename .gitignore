@@ -1,0 +1,11 @@
+# Power BI Desktop local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix.bak
+
+# Validation caches and build output
+.schema-cache/
+tools/TmdlCheck/bin/
+tools/TmdlCheck/obj/
+__pycache__/
+*.duckdb

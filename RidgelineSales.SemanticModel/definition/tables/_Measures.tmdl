@@ -1,0 +1,416 @@
+/// Home for every measure in the model, grouped into display folders.
+/// Revenue measures are invoice based and net of credit memos. Order measures are
+/// booking based. Fact table number columns are hidden so reports use these instead.
+table _Measures
+
+	/// Net invoiced revenue: invoices less credit memos.
+	measure Revenue = SUM ( 'Invoice Lines'[Invoice Amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1. Revenue and Margin
+
+	/// Invoiced revenue before credit memos.
+	measure 'Gross Sales' = CALCULATE ( [Revenue], 'Invoice Lines'[Invoice Type] = "INV" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1. Revenue and Margin
+
+	/// Credit memos issued in the period, shown as a negative amount.
+	measure 'Credit Memos' = CALCULATE ( [Revenue], 'Invoice Lines'[Invoice Type] = "CM" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1. Revenue and Margin
+
+	/// Cost of the goods invoiced, net of credit memos.
+	measure Cost = SUM ( 'Invoice Lines'[Invoice Cost] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1. Revenue and Margin
+
+	/// Revenue less cost.
+	measure 'Gross Profit' = [Revenue] - [Cost]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1. Revenue and Margin
+
+	/// Gross profit as a share of revenue.
+	measure 'GP %' = DIVIDE ( [Gross Profit], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. Revenue and Margin
+
+	/// Units shipped, net of returns.
+	measure 'Units Shipped' = SUM ( 'Invoice Lines'[Ship Qty] )
+		formatString: #,0
+		displayFolder: 1. Revenue and Margin
+
+	/// Number of distinct invoices and credit memos.
+	measure 'Invoice Count' = DISTINCTCOUNT ( 'Invoice Lines'[Invoice Number] )
+		formatString: #,0
+		displayFolder: 1. Revenue and Margin
+
+	/// Average net revenue per invoice.
+	measure 'Avg Invoice Value' = DIVIDE ( [Revenue], [Invoice Count] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1. Revenue and Margin
+
+	/// Invoiced price as a share of list price, on invoices only. Below 100% means discounting.
+	measure 'Price Realization %' =
+			VAR AtList =
+			    SUMX (
+			        FILTER ( 'Invoice Lines', 'Invoice Lines'[Invoice Type] = "INV" ),
+			        'Invoice Lines'[Ship Qty] * RELATED ( Product[List Price] )
+			    )
+			RETURN
+			    DIVIDE ( [Gross Sales], AtList )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. Revenue and Margin
+
+	/// Date of the newest invoice the viewer can see. Used to stop period measures at real data.
+	measure 'Last Sale Date' = CALCULATE ( MAX ( 'Invoice Lines'[Invoice Date] ), ALL ( 'Invoice Lines' ) )
+		formatString: mmm d, yyyy
+		displayFolder: 1. Revenue and Margin
+
+	/// Booked order value, leaving out cancelled orders.
+	measure 'Booked Amount' =
+			CALCULATE (
+			    SUM ( 'Sales Orders'[Order Amount] ),
+			    'Sales Orders'[Order Status] <> "Cancelled"
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2. Orders
+
+	/// Number of orders booked, leaving out cancelled orders.
+	measure 'Order Count' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'Sales Orders'[Order Number] ),
+			    'Sales Orders'[Order Status] <> "Cancelled"
+			)
+		formatString: #,0
+		displayFolder: 2. Orders
+
+	/// Average booked value per order.
+	measure 'Avg Order Value' = DIVIDE ( [Booked Amount], [Order Count] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2. Orders
+
+	/// Value of orders still open.
+	measure 'Open Order Amount' =
+			CALCULATE ( SUM ( 'Sales Orders'[Order Amount] ), 'Sales Orders'[Order Status] = "Open" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2. Orders
+
+	/// Number of orders cancelled.
+	measure 'Cancelled Orders' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'Sales Orders'[Order Number] ),
+			    'Sales Orders'[Order Status] = "Cancelled"
+			)
+		formatString: #,0
+		displayFolder: 2. Orders
+
+	/// Cancelled orders as a share of all orders entered.
+	measure 'Cancel Rate %' = DIVIDE ( [Cancelled Orders], [Cancelled Orders] + [Order Count] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. Orders
+
+	/// Booked amount divided by invoiced revenue. Above 1 means orders are coming in faster than they ship.
+	measure 'Book to Bill' = DIVIDE ( [Booked Amount], [Revenue] )
+		formatString: 0.00
+		displayFolder: 2. Orders
+
+	/// Revenue in the same period one year earlier.
+	measure 'Revenue PY' = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Change in revenue against the same period last year. Blank when either year has no sales.
+	measure 'Revenue YoY' =
+			VAR CurrentRevenue = [Revenue]
+			VAR PriorRevenue = [Revenue PY]
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentRevenue ) && NOT ISBLANK ( PriorRevenue ), CurrentRevenue - PriorRevenue )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Percent change in revenue against the same period last year.
+	measure 'Revenue YoY %' = DIVIDE ( [Revenue YoY], [Revenue PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3. Time Intelligence
+
+	/// Revenue from January 1 through the end of the period.
+	measure 'Revenue YTD' = TOTALYTD ( [Revenue], 'Date'[Date] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Last year's revenue to the same day of the year as the newest sale, so a part year
+	/// is compared with the same part of last year.
+	measure 'Revenue PYTD' =
+			VAR LastSale = [Last Sale Date]
+			VAR LastSalePriorYear = EDATE ( LastSale, -12 )
+			RETURN
+			    CALCULATE (
+			        [Revenue],
+			        DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ),
+			        'Date'[Date] <= LastSalePriorYear
+			    )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Percent change in year-to-date revenue against the same days last year.
+	measure 'Revenue YTD YoY %' =
+			VAR CurrentYTD = [Revenue YTD]
+			VAR PriorYTD = [Revenue PYTD]
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentYTD ), DIVIDE ( CurrentYTD - PriorYTD, PriorYTD ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3. Time Intelligence
+
+	/// Revenue from the first of the quarter through the end of the period.
+	measure 'Revenue QTD' = TOTALQTD ( [Revenue], 'Date'[Date] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Revenue from the first of the month through the end of the period.
+	measure 'Revenue MTD' = TOTALMTD ( [Revenue], 'Date'[Date] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Revenue for the 12 months ending at the period end (or the last sale, if earlier).
+	/// Blank until 12 full months of history exist, and for periods after the last sale.
+	measure 'Revenue Rolling 12M' =
+			VAR LastSale = [Last Sale Date]
+			VAR FirstSale = CALCULATE ( MIN ( 'Invoice Lines'[Invoice Date] ), ALL ( 'Invoice Lines' ) )
+			VAR HistoryStart = DATE ( YEAR ( FirstSale ), MONTH ( FirstSale ), 1 )
+			VAR PeriodEnd = MIN ( MAX ( 'Date'[Date] ), LastSale )
+			VAR WindowStart = EDATE ( PeriodEnd, -12 ) + 1
+			RETURN
+			    IF (
+			        MIN ( 'Date'[Date] ) <= LastSale && WindowStart >= HistoryStart,
+			        CALCULATE ( [Revenue], DATESINPERIOD ( 'Date'[Date], PeriodEnd, -12, MONTH ) )
+			    )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Gross profit for the same rolling 12 months as Revenue Rolling 12M.
+	measure 'Gross Profit Rolling 12M' =
+			VAR LastSale = [Last Sale Date]
+			VAR FirstSale = CALCULATE ( MIN ( 'Invoice Lines'[Invoice Date] ), ALL ( 'Invoice Lines' ) )
+			VAR HistoryStart = DATE ( YEAR ( FirstSale ), MONTH ( FirstSale ), 1 )
+			VAR PeriodEnd = MIN ( MAX ( 'Date'[Date] ), LastSale )
+			VAR WindowStart = EDATE ( PeriodEnd, -12 ) + 1
+			RETURN
+			    IF (
+			        MIN ( 'Date'[Date] ) <= LastSale && WindowStart >= HistoryStart,
+			        CALCULATE ( [Gross Profit], DATESINPERIOD ( 'Date'[Date], PeriodEnd, -12, MONTH ) )
+			    )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Gross margin over the rolling 12 months. Smooths out month-to-month mix swings.
+	measure 'GP % Rolling 12M' = DIVIDE ( [Gross Profit Rolling 12M], [Revenue Rolling 12M] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Time Intelligence
+
+	/// Average monthly revenue over the three months ending at the period end.
+	measure 'Revenue 3M Avg' =
+			VAR PeriodEnd = MIN ( MAX ( 'Date'[Date] ), [Last Sale Date] )
+			RETURN
+			    IF (
+			        MIN ( 'Date'[Date] ) <= [Last Sale Date],
+			        DIVIDE ( CALCULATE ( [Revenue], DATESINPERIOD ( 'Date'[Date], PeriodEnd, -3, MONTH ) ), 3 )
+			    )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Gross profit in the same period one year earlier.
+	measure 'Gross Profit PY' = CALCULATE ( [Gross Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3. Time Intelligence
+
+	/// Percent change in gross profit against the same period last year.
+	measure 'Gross Profit YoY %' =
+			VAR CurrentGP = [Gross Profit]
+			VAR PriorGP = [Gross Profit PY]
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentGP ), DIVIDE ( CurrentGP - PriorGP, PriorGP ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3. Time Intelligence
+
+	/// Gross margin in the same period one year earlier.
+	measure 'GP % PY' = CALCULATE ( [GP %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Time Intelligence
+
+	/// Change in gross margin against last year, in percentage points.
+	measure 'GP % Change (pts)' =
+			VAR CurrentMargin = [GP %]
+			VAR PriorMargin = [GP % PY]
+			RETURN
+			    IF ( NOT ISBLANK ( CurrentMargin ) && NOT ISBLANK ( PriorMargin ), ( CurrentMargin - PriorMargin ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3. Time Intelligence
+
+	/// Customers with at least one invoice in the period.
+	measure 'Active Customers' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'Invoice Lines'[Customer Key] ),
+			    'Invoice Lines'[Invoice Type] = "INV"
+			)
+		formatString: #,0
+		displayFolder: 4. Customers
+
+	/// Net revenue per active customer.
+	measure 'Revenue per Customer' = DIVIDE ( [Revenue], [Active Customers] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 4. Customers
+
+	/// Customers whose first invoice in the data falls in the period. The data starts in
+	/// January 2025, so every customer counts as new that month; read it from 2026 on.
+	measure 'New Customers' =
+			VAR PeriodStart = MIN ( 'Date'[Date] )
+			VAR Buyers =
+			    CALCULATETABLE ( VALUES ( 'Invoice Lines'[Customer Key] ), 'Invoice Lines'[Invoice Type] = "INV" )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            Buyers,
+			            CALCULATE (
+			                MIN ( 'Invoice Lines'[Invoice Date] ),
+			                'Invoice Lines'[Invoice Type] = "INV",
+			                REMOVEFILTERS ( 'Date' )
+			            ) >= PeriodStart
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 4. Customers
+
+	/// Customers who bought in the 12 months up to the period end but not in its last 90 days.
+	/// A follow-up list for the sales team.
+	measure 'Customers at Risk' =
+			VAR PeriodEnd = MIN ( MAX ( 'Date'[Date] ), [Last Sale Date] )
+			VAR Buyers12M =
+			    CALCULATETABLE (
+			        VALUES ( 'Invoice Lines'[Customer Key] ),
+			        DATESINPERIOD ( 'Date'[Date], PeriodEnd, -12, MONTH ),
+			        'Invoice Lines'[Invoice Type] = "INV"
+			    )
+			VAR Buyers90D =
+			    CALCULATETABLE (
+			        VALUES ( 'Invoice Lines'[Customer Key] ),
+			        DATESINPERIOD ( 'Date'[Date], PeriodEnd, -90, DAY ),
+			        'Invoice Lines'[Invoice Type] = "INV"
+			    )
+			RETURN
+			    COUNTROWS ( EXCEPT ( Buyers12M, Buyers90D ) )
+		formatString: #,0
+		displayFolder: 4. Customers
+
+	/// Days from a customer's last invoice to the newest sale in the data. Use per customer.
+	measure 'Days Since Last Purchase' =
+			VAR LastPurchase =
+			    CALCULATE (
+			        MAX ( 'Invoice Lines'[Invoice Date] ),
+			        'Invoice Lines'[Invoice Type] = "INV",
+			        REMOVEFILTERS ( 'Date' )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( LastPurchase ), DATEDIFF ( LastPurchase, [Last Sale Date], DAY ) )
+		formatString: #,0
+		displayFolder: 4. Customers
+
+	/// Rank of a customer by revenue among the customers in the visual.
+	measure 'Customer Revenue Rank' =
+			IF (
+			    HASONEVALUE ( Customer[Customer] ) && NOT ISBLANK ( [Revenue] ),
+			    RANKX ( ALLSELECTED ( Customer[Customer] ), [Revenue], , DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: 4. Customers
+
+	/// Share of revenue from the 10 biggest customers in the current selection.
+	measure 'Top 10 Customer Share' =
+			VAR AllCustomers = ALLSELECTED ( Customer[Customer Key] )
+			VAR TopTen = TOPN ( 10, AllCustomers, [Revenue], DESC )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Revenue], TopTen ),
+			        CALCULATE ( [Revenue], AllCustomers )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. Customers
+
+	/// Commission earned: each order rep's gross profit times their commission rate.
+	/// Credit memos reduce gross profit, so they claw commission back in the month they post.
+	measure Commission =
+			SUMX (
+			    VALUES ( 'Sales Rep' ),
+			    [Gross Profit] * 'Sales Rep'[Commission Rate]
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 5. Commission
+
+	/// Commission taken back through credit memos (a negative amount).
+	measure 'Commission Clawback' =
+			SUMX (
+			    VALUES ( 'Sales Rep' ),
+			    CALCULATE ( [Gross Profit], 'Invoice Lines'[Invoice Type] = "CM" ) * 'Sales Rep'[Commission Rate]
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 5. Commission
+
+	/// Commission for reps found in the CRM roster, ready to pay.
+	measure 'Commission Ready' = CALCULATE ( [Commission], 'Sales Rep'[In CRM Roster] = TRUE () )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 5. Commission
+
+	/// Commission held because the ERP rep code has no owner in the CRM.
+	measure 'Commission on Hold' = CALCULATE ( [Commission], 'Sales Rep'[In CRM Roster] = FALSE () )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 5. Commission
+
+	/// Commission from January 1 through the end of the period.
+	measure 'Commission YTD' = CALCULATE ( [Commission], DATESYTD ( 'Date'[Date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 5. Commission
+
+	/// Commission as a share of revenue.
+	measure 'Commission % of Revenue' = DIVIDE ( [Commission], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Commission
+
+	/// A rep's share of revenue among the reps in the current selection.
+	measure 'Rep Revenue Share' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( 'Sales Rep' ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. Commission
+
+	/// A product group's or part's share of revenue among the products in the current selection.
+	measure 'Product Revenue Share' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( Product ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6. Product Mix
+
+	/// Gross profit share among the products in the current selection.
+	measure 'Product GP Share' = DIVIDE ( [Gross Profit], CALCULATE ( [Gross Profit], ALLSELECTED ( Product ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6. Product Mix
+
+	/// Subtitle text for report pages.
+	measure 'Data Through Label' = "Made-up data through " & FORMAT ( [Last Sale Date], "mmm d, yyyy" )
+		displayFolder: 7. Report Labels
+
+	/// Year-to-date revenue with its change against last year, for card subtitles.
+	measure 'Revenue YTD Label' =
+			VAR Change = [Revenue YTD YoY %]
+			RETURN
+			    FORMAT ( [Revenue YTD], "\$#,0" ) & "  ("
+			        & IF ( Change >= 0, "+", "" ) & FORMAT ( Change, "0.0%" ) & " vs last year)"
+		displayFolder: 7. Report Labels
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", 0 )
+
+	annotation PBI_ResultType = Table
+
