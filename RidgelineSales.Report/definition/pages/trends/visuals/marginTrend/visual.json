@@ -3,11 +3,11 @@
   "name": "marginTrend",
   "position": {
     "x": 790,
-    "y": 80,
-    "z": 3000,
+    "y": 92,
+    "z": 4000,
     "width": 466,
     "height": 290,
-    "tabOrder": 3000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "lineChart",
@@ -99,7 +99,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross margin: each month vs rolling 12'"
+                  "Value": "'Gross margin'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Each month against the rolling 12'"
                 }
               }
             }
@@ -119,6 +139,44 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A7B4C6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.GP %"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0E9F8E'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.GP % Rolling 12M"
           }
         }
       ]

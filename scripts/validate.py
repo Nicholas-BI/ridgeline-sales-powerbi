@@ -49,7 +49,7 @@ def validate_schemas(files: list[Path]) -> int:
         return 0
 
     def retrieve(uri: str):
-        return Resource.from_contents(json.loads(schema_file(uri).read_text()))
+        return Resource.from_contents(json.loads(schema_file(uri).read_text(encoding="utf-8")))
 
     registry = Registry(retrieve=retrieve)
     checked = 0
@@ -58,7 +58,7 @@ def validate_schemas(files: list[Path]) -> int:
         url = doc.get("$schema", "")
         if not url.startswith(MS_PREFIX) or "/pbip/" in url:
             continue
-        schema = json.loads(schema_file(url).read_text())
+        schema = json.loads(schema_file(url).read_text(encoding="utf-8"))
         for e in Draft7Validator(schema, registry=registry).iter_errors(doc):
             fail(f"{f.relative_to(ROOT)}: {'/'.join(map(str, e.absolute_path))}: {e.message[:200]}")
         checked += 1
@@ -79,7 +79,7 @@ def validate_theme() -> int:
     if not cached.exists():
         CACHE.mkdir(exist_ok=True)
         cached.write_bytes(urllib.request.urlopen(THEME_SCHEMA, timeout=30).read())
-    schema = json.loads(cached.read_text())
+    schema = json.loads(cached.read_text(encoding="utf-8"))
     themes = sorted((ROOT / "RidgelineSales.Report" / "StaticResources" / "RegisteredResources").glob("*.json"))
     for f in themes:
         doc = json.loads(f.read_text(encoding="utf-8"))

@@ -219,11 +219,12 @@ table _Measures
 		displayFolder: 3. Time Intelligence
 
 	/// Average monthly revenue over the three months ending at the period end.
+	/// Blank unless one month is in scope, so a total row does not show the last month's average.
 	measure 'Revenue 3M Avg' =
 			VAR PeriodEnd = MIN ( MAX ( 'Date'[Date] ), [Last Sale Date] )
 			RETURN
 			    IF (
-			        MIN ( 'Date'[Date] ) <= [Last Sale Date],
+			        HASONEVALUE ( 'Date'[Year Month] ) && MIN ( 'Date'[Date] ) <= [Last Sale Date],
 			        DIVIDE ( CALCULATE ( [Revenue], DATESINPERIOD ( 'Date'[Date], PeriodEnd, -3, MONTH ) ), 3 )
 			    )
 		formatString: \$#,0;(\$#,0);\$#,0
@@ -272,12 +273,13 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: 3. Time Intelligence
 
-	/// Change in gross margin against last year, in percentage points.
+	/// Change in gross margin against last year, in percentage points, rounded to one decimal
+	/// so a tiny drop shows as 0.0 rather than -0.0.
 	measure 'GP % Change (pts)' =
 			VAR CurrentMargin = [GP %]
 			VAR PriorMargin = [GP % PY]
 			RETURN
-			    IF ( NOT ISBLANK ( CurrentMargin ) && NOT ISBLANK ( PriorMargin ), ( CurrentMargin - PriorMargin ) * 100 )
+			    IF ( NOT ISBLANK ( CurrentMargin ) && NOT ISBLANK ( PriorMargin ), ROUND ( ( CurrentMargin - PriorMargin ) * 100, 1 ) )
 		formatString: +0.0;-0.0;0.0
 		displayFolder: 3. Time Intelligence
 
@@ -336,7 +338,8 @@ table _Measures
 		formatString: #,0
 		displayFolder: 4. Customers
 
-	/// Days from a customer's last invoice to the newest sale in the data. Use per customer.
+	/// Days from a customer's last invoice to the newest sale in the data. Blank unless one
+	/// customer is in scope, so a total row does not show a meaningless number.
 	measure 'Days Since Last Purchase' =
 			VAR LastPurchase =
 			    CALCULATE (
@@ -345,7 +348,7 @@ table _Measures
 			        REMOVEFILTERS ( 'Date' )
 			    )
 			RETURN
-			    IF ( NOT ISBLANK ( LastPurchase ), DATEDIFF ( LastPurchase, [Last Sale Date], DAY ) )
+			    IF ( HASONEVALUE ( Customer[Customer Key] ) && NOT ISBLANK ( LastPurchase ), DATEDIFF ( LastPurchase, [Last Sale Date], DAY ) )
 		formatString: #,0
 		displayFolder: 4. Customers
 
@@ -435,6 +438,30 @@ table _Measures
 			    FORMAT ( [Revenue YTD], "\$#,0" ) & "  ("
 			        & IF ( Change >= 0, "+", "" ) & FORMAT ( Change, "0.0%" ) & " vs last year)"
 		displayFolder: 7. Report Labels
+
+	/// Font color for revenue against last year in tables: green when up, red when down.
+	measure 'Revenue YoY Color' =
+			VAR Change = [Revenue YoY %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( Change ), BLANK (), Change >= 0, "#0B7F72", "#C8443A" )
+		displayFolder: 8. Report Formatting
+
+	/// Font color for year-to-date revenue against last year: green when up, red when down.
+	measure 'Revenue YTD YoY Color' =
+			VAR Change = [Revenue YTD YoY %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( Change ), BLANK (), Change >= 0, "#0B7F72", "#C8443A" )
+		displayFolder: 8. Report Formatting
+
+	/// Font color for the change in gross margin: green when up, red when down, gray when flat.
+	measure 'GP Change Color' =
+			VAR Change = [GP % Change (pts)]
+			RETURN SWITCH ( TRUE (), ISBLANK ( Change ), BLANK (), Change > 0, "#0B7F72", Change < 0, "#C8443A", "#64748B" )
+		displayFolder: 8. Report Formatting
+
+	/// Font color for days since last order: red at 90 days or more, the same cutoff as Customers at Risk.
+	measure 'Recency Color' =
+			VAR Days = [Days Since Last Purchase]
+			RETURN IF ( NOT ISBLANK ( Days ) && Days >= 90, "#C8443A" )
+		displayFolder: 8. Report Formatting
 
 	column Placeholder
 		dataType: int64

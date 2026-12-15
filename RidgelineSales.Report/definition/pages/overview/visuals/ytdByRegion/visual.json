@@ -3,11 +3,11 @@
   "name": "ytdByRegion",
   "position": {
     "x": 24,
-    "y": 458,
-    "z": 10000,
+    "y": 456,
+    "z": 16000,
     "width": 608,
-    "height": 238,
-    "tabOrder": 10000
+    "height": 240,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -99,7 +99,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue year to date vs same days last year, by region'"
+                  "Value": "'Year to date by region'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Against the same days last year'"
                 }
               }
             }
@@ -107,6 +127,46 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0E9F8E'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Revenue YTD"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A7B4C6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Revenue PYTD"
+          }
+        }
+      ]
+    }
   }
 }

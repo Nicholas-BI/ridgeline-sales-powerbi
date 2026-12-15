@@ -3,11 +3,11 @@
   "name": "pageTitle",
   "position": {
     "x": 24,
-    "y": 18,
-    "z": 0,
-    "width": 840,
-    "height": 40,
-    "tabOrder": 0
+    "y": 12,
+    "z": 1000,
+    "width": 760,
+    "height": 60,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,17 +19,118 @@
               {
                 "textRuns": [
                   {
+                    "value": "RIDGELINE INDUSTRIAL SUPPLY",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "8pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "color": "#F2A93B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
                     "value": "Customers: who buys, who has gone quiet",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "18pt",
                       "fontFamily": "Segoe UI Semibold",
-                      "color": "#1F2937"
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

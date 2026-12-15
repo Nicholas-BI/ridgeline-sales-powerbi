@@ -80,7 +80,7 @@ Two example roles, which you can try with **Modeling > View as**:
 
 ## Report design
 
-Every page sits on the same grid: a title and a quiet "made-up data through" note, a row of five KPI cards, then the charts on 24 px margins with 16 px gaps. The look lives in one theme file (`RidgelineTheme.json`): white cards with rounded borders on a light gray page, one muted color palette, the same title and axis fonts everywhere, light gridlines, legends on top, and banded tables. Filters are dropdowns so every year and region stays reachable, and the trend charts use a continuous month axis so the full history shows without scrolling.
+Every page sits on the same grid, built by `scripts/build_report.py`: a deep navy header band with the page title, a "made-up data through" pill and the page's filter, then a row of five KPI cards, then the charts on 24 px margins with 16 px gaps. The first KPI card on each page is filled navy so the headline number reads first; the others carry a colored accent bar that says what kind of number it is (teal for results, blue for context, amber to watch, coral for risk). Color has one job per role: teal is this period, slate gray is last year, and green and red font in the tables mark changes up and down (from small color measures in the `8. Report Formatting` folder). Tables have navy header rows, tinted total rows and data bars for share and revenue, with column widths set so nothing scrolls sideways. The look lives in one theme file (`RidgelineTheme.json`): white cards with rounded corners and a soft shadow on a cool gray page. Filters are dropdowns so every year and region stays reachable, and the trend charts use a continuous month axis so the full history shows without scrolling.
 
 ## How to open it
 
