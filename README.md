@@ -101,7 +101,7 @@ These checks don't run DAX or Power Query, so the final proof is a Refresh in Po
 
 ## Where the data came from
 
-`scripts/export_from_pipeline.py` exports the CSVs from the warehouse built by a companion data pipeline project (made-up ERP and CRM extracts loaded into DuckDB). `scripts/build_report.py` writes the report pages, so the layout is code too and can be regenerated.
+`scripts/export_from_pipeline.py` exports the CSVs from the warehouse built by the companion [ERP and CRM reconciliation pipeline](https://github.com/Nicholas-BI/erp-crm-reconciliation-pipeline) (made-up ERP and CRM extracts loaded into DuckDB). `scripts/build_report.py` writes the report pages, so the layout is code too and can be regenerated.
 
 ## Repo layout
 
@@ -114,3 +114,7 @@ docs/expected-values.md              numbers to check the report against
 scripts/                             export, report builder, validation, Set-DataFolder.ps1
 tools/TmdlCheck/                     small .NET tool that loads the model with Microsoft's TMDL reader
 ```
+
+---
+
+Part of the portfolio of Nicholas Kimber, systems analyst and Power BI developer: [project write-up](https://nicholas-bi.github.io/portfolio-site/projects/powerbi-report.html) · [portfolio site](https://nicholas-bi.github.io/portfolio-site/).
