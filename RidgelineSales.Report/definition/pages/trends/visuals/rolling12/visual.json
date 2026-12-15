@@ -3,10 +3,10 @@
   "name": "rolling12",
   "position": {
     "x": 24,
-    "y": 68,
+    "y": 80,
     "z": 2000,
-    "width": 760,
-    "height": 300,
+    "width": 750,
+    "height": 290,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Date"
                     }
                   },
-                  "Property": "Year Month"
+                  "Property": "Month Start"
                 }
               },
-              "queryRef": "Date.Year Month",
-              "nativeQueryRef": "Year Month"
+              "queryRef": "Date.Month Start",
+              "nativeQueryRef": "Month Start"
             }
           ]
         },
@@ -45,7 +45,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue Rolling 12M",
-              "nativeQueryRef": "Revenue Rolling 12M"
+              "nativeQueryRef": "Revenue Rolling 12M",
+              "displayName": "Revenue, rolling 12M"
             },
             {
               "field": {
@@ -59,7 +60,8 @@
                 }
               },
               "queryRef": "_Measures.Gross Profit Rolling 12M",
-              "nativeQueryRef": "Gross Profit Rolling 12M"
+              "nativeQueryRef": "Gross Profit Rolling 12M",
+              "displayName": "Gross profit, rolling 12M"
             }
           ]
         }
@@ -74,7 +76,7 @@
                     "Entity": "Date"
                   }
                 },
-                "Property": "Year Month"
+                "Property": "Month Start"
               }
             },
             "direction": "Ascending"
@@ -105,6 +107,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

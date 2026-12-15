@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "revenueByGroup",
   "position": {
-    "x": 800,
-    "y": 262,
+    "x": 840,
+    "y": 272,
     "z": 9000,
-    "width": 456,
-    "height": 178,
+    "width": 416,
+    "height": 170,
     "tabOrder": 9000
   },
   "visual": {

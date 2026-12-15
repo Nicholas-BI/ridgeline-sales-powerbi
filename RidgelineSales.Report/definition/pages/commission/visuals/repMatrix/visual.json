@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "repMatrix",
   "position": {
-    "x": 340,
-    "y": 180,
+    "x": 360,
+    "y": 192,
     "z": 9000,
-    "width": 916,
-    "height": 280,
+    "width": 896,
+    "height": 262,
     "tabOrder": 9000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Sales Rep.Rep Name",
-              "nativeQueryRef": "Rep Name"
+              "nativeQueryRef": "Rep Name",
+              "displayName": "Rep"
             }
           ]
         },
@@ -59,7 +60,8 @@
                 }
               },
               "queryRef": "_Measures.Rep Revenue Share",
-              "nativeQueryRef": "Rep Revenue Share"
+              "nativeQueryRef": "Rep Revenue Share",
+              "displayName": "Share of revenue"
             },
             {
               "field": {
@@ -87,7 +89,8 @@
                 }
               },
               "queryRef": "_Measures.GP %",
-              "nativeQueryRef": "GP %"
+              "nativeQueryRef": "GP %",
+              "displayName": "Gross margin"
             },
             {
               "field": {
@@ -115,7 +118,8 @@
                 }
               },
               "queryRef": "_Measures.Commission Clawback",
-              "nativeQueryRef": "Commission Clawback"
+              "nativeQueryRef": "Commission Clawback",
+              "displayName": "Clawed back"
             },
             {
               "field": {
@@ -129,7 +133,8 @@
                 }
               },
               "queryRef": "_Measures.Booked Amount",
-              "nativeQueryRef": "Booked Amount"
+              "nativeQueryRef": "Booked Amount",
+              "displayName": "Booked"
             }
           ]
         }

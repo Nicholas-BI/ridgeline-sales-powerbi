@@ -3,10 +3,10 @@
   "name": "ytdByRegion",
   "position": {
     "x": 24,
-    "y": 452,
+    "y": 458,
     "z": 10000,
-    "width": 610,
-    "height": 250,
+    "width": 608,
+    "height": 238,
     "tabOrder": 10000
   },
   "visual": {
@@ -45,7 +45,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue YTD",
-              "nativeQueryRef": "Revenue YTD"
+              "nativeQueryRef": "Revenue YTD",
+              "displayName": "This year"
             },
             {
               "field": {
@@ -59,7 +60,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue PYTD",
-              "nativeQueryRef": "Revenue PYTD"
+              "nativeQueryRef": "Revenue PYTD",
+              "displayName": "Last year"
             }
           ]
         }
@@ -97,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue YTD vs same days last year, by region'"
+                  "Value": "'Revenue year to date vs same days last year, by region'"
                 }
               }
             }

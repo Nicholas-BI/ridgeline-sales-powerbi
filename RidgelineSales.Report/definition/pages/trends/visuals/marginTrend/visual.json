@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "marginTrend",
   "position": {
-    "x": 800,
-    "y": 68,
+    "x": 790,
+    "y": 80,
     "z": 3000,
-    "width": 456,
-    "height": 300,
+    "width": 466,
+    "height": 290,
     "tabOrder": 3000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Date"
                     }
                   },
-                  "Property": "Year Month"
+                  "Property": "Month Start"
                 }
               },
-              "queryRef": "Date.Year Month",
-              "nativeQueryRef": "Year Month"
+              "queryRef": "Date.Month Start",
+              "nativeQueryRef": "Month Start"
             }
           ]
         },
@@ -45,7 +45,8 @@
                 }
               },
               "queryRef": "_Measures.GP %",
-              "nativeQueryRef": "GP %"
+              "nativeQueryRef": "GP %",
+              "displayName": "Month"
             },
             {
               "field": {
@@ -59,7 +60,8 @@
                 }
               },
               "queryRef": "_Measures.GP % Rolling 12M",
-              "nativeQueryRef": "GP % Rolling 12M"
+              "nativeQueryRef": "GP % Rolling 12M",
+              "displayName": "Rolling 12M"
             }
           ]
         }
@@ -74,7 +76,7 @@
                     "Entity": "Date"
                   }
                 },
-                "Property": "Year Month"
+                "Property": "Month Start"
               }
             },
             "direction": "Ascending"
@@ -97,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross margin: month vs rolling 12'"
+                  "Value": "'Gross margin: each month vs rolling 12'"
                 }
               }
             }
@@ -105,6 +107,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

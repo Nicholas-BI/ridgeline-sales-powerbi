@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiReady",
   "position": {
-    "x": 272,
-    "y": 68,
+    "x": 273,
+    "y": 80,
     "z": 3000,
-    "width": 236,
-    "height": 100,
+    "width": 233,
+    "height": 96,
     "tabOrder": 3000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Commission Ready",
-              "nativeQueryRef": "Commission Ready"
+              "nativeQueryRef": "Commission Ready",
+              "displayName": "Ready to pay"
             }
           ]
         }

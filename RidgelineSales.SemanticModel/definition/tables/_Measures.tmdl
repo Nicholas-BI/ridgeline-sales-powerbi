@@ -114,7 +114,19 @@ table _Measures
 		displayFolder: 2. Orders
 
 	/// Revenue in the same period one year earlier.
-	measure 'Revenue PY' = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+	/// Blank unless the whole prior period is inside the sales history, and capped at the same day last year,
+	/// so a total or a part-finished year never compares a partial year with a full one.
+	measure 'Revenue PY' =
+			VAR FirstSale = CALCULATE ( MIN ( 'Invoice Lines'[Invoice Date] ), ALL ( 'Invoice Lines' ) )
+			VAR HistoryStart = DATE ( YEAR ( FirstSale ), MONTH ( FirstSale ), 1 )
+			VAR LastSale = [Last Sale Date]
+			VAR PeriodStart = MIN ( 'Date'[Date] )
+			VAR PriorCutoff = EDATE ( LastSale, -12 )
+			RETURN
+			    IF (
+			        EDATE ( PeriodStart, -12 ) >= HistoryStart && PeriodStart <= LastSale,
+			        CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Date] <= PriorCutoff )
+			    )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 3. Time Intelligence
 
@@ -218,7 +230,19 @@ table _Measures
 		displayFolder: 3. Time Intelligence
 
 	/// Gross profit in the same period one year earlier.
-	measure 'Gross Profit PY' = CALCULATE ( [Gross Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+	/// Blank unless the whole prior period is inside the sales history, and capped at the same day last year,
+	/// so a total or a part-finished year never compares a partial year with a full one.
+	measure 'Gross Profit PY' =
+			VAR FirstSale = CALCULATE ( MIN ( 'Invoice Lines'[Invoice Date] ), ALL ( 'Invoice Lines' ) )
+			VAR HistoryStart = DATE ( YEAR ( FirstSale ), MONTH ( FirstSale ), 1 )
+			VAR LastSale = [Last Sale Date]
+			VAR PeriodStart = MIN ( 'Date'[Date] )
+			VAR PriorCutoff = EDATE ( LastSale, -12 )
+			RETURN
+			    IF (
+			        EDATE ( PeriodStart, -12 ) >= HistoryStart && PeriodStart <= LastSale,
+			        CALCULATE ( [Gross Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Date] <= PriorCutoff )
+			    )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 3. Time Intelligence
 
@@ -232,7 +256,19 @@ table _Measures
 		displayFolder: 3. Time Intelligence
 
 	/// Gross margin in the same period one year earlier.
-	measure 'GP % PY' = CALCULATE ( [GP %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+	/// Blank unless the whole prior period is inside the sales history, and capped at the same day last year,
+	/// so a total or a part-finished year never compares a partial year with a full one.
+	measure 'GP % PY' =
+			VAR FirstSale = CALCULATE ( MIN ( 'Invoice Lines'[Invoice Date] ), ALL ( 'Invoice Lines' ) )
+			VAR HistoryStart = DATE ( YEAR ( FirstSale ), MONTH ( FirstSale ), 1 )
+			VAR LastSale = [Last Sale Date]
+			VAR PeriodStart = MIN ( 'Date'[Date] )
+			VAR PriorCutoff = EDATE ( LastSale, -12 )
+			RETURN
+			    IF (
+			        EDATE ( PeriodStart, -12 ) >= HistoryStart && PeriodStart <= LastSale,
+			        CALCULATE ( [GP %], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Date] <= PriorCutoff )
+			    )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: 3. Time Intelligence
 

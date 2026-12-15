@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiRisk",
   "position": {
-    "x": 1016,
-    "y": 68,
+    "x": 1020,
+    "y": 80,
     "z": 6000,
-    "width": 236,
-    "height": 100,
+    "width": 233,
+    "height": 96,
     "tabOrder": 6000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Customers at Risk",
-              "nativeQueryRef": "Customers at Risk"
+              "nativeQueryRef": "Customers at Risk",
+              "displayName": "Customers at risk"
             }
           ]
         }

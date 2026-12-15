@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "customerTable",
   "position": {
-    "x": 340,
-    "y": 180,
+    "x": 360,
+    "y": 192,
     "z": 9000,
-    "width": 916,
-    "height": 522,
+    "width": 896,
+    "height": 504,
     "tabOrder": 9000
   },
   "visual": {
@@ -55,7 +55,8 @@
                 }
               },
               "queryRef": "_Measures.Customer Revenue Rank",
-              "nativeQueryRef": "Customer Revenue Rank"
+              "nativeQueryRef": "Customer Revenue Rank",
+              "displayName": "Rank"
             },
             {
               "field": {
@@ -83,7 +84,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue YTD",
-              "nativeQueryRef": "Revenue YTD"
+              "nativeQueryRef": "Revenue YTD",
+              "displayName": "Revenue YTD"
             },
             {
               "field": {
@@ -97,7 +99,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue YTD YoY %",
-              "nativeQueryRef": "Revenue YTD YoY %"
+              "nativeQueryRef": "Revenue YTD YoY %",
+              "displayName": "YTD vs last year"
             },
             {
               "field": {
@@ -111,7 +114,8 @@
                 }
               },
               "queryRef": "_Measures.GP %",
-              "nativeQueryRef": "GP %"
+              "nativeQueryRef": "GP %",
+              "displayName": "Gross margin"
             },
             {
               "field": {
@@ -125,7 +129,8 @@
                 }
               },
               "queryRef": "_Measures.Price Realization %",
-              "nativeQueryRef": "Price Realization %"
+              "nativeQueryRef": "Price Realization %",
+              "displayName": "Price realization"
             },
             {
               "field": {
@@ -139,7 +144,8 @@
                 }
               },
               "queryRef": "_Measures.Days Since Last Purchase",
-              "nativeQueryRef": "Days Since Last Purchase"
+              "nativeQueryRef": "Days Since Last Purchase",
+              "displayName": "Days since last order"
             }
           ]
         }

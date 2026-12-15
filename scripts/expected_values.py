@@ -47,12 +47,20 @@ def main() -> None:
     top10 = q("""SELECT sum(r) FROM (SELECT sum("Invoice Amount") r FROM "Invoice Lines" GROUP BY "Customer Key" ORDER BY r DESC LIMIT 10)""")[0]
     aov = q("""SELECT sum("Order Amount")/count(DISTINCT "Order Number") FROM "Sales Orders" WHERE "Order Status"<>'Cancelled'""")[0]
 
+    # Trends page matrix: the latest month against the same month a year earlier.
+    lm = rev(f"year(\"Invoice Date\") = {y} AND month(\"Invoice Date\") = {last.month}")
+    lm_py = rev(f"year(\"Invoice Date\") = {y-1} AND month(\"Invoice Date\") = {last.month}")
+    lm_name = last.strftime('%b %Y')
+
     rows = [
         ("Last Sale Date", "all", str(last)),
         ("Revenue YTD", f"{y} (no year picked, or {y})", f"${ytd[0]:,.0f}"),
         ("Revenue PYTD", f"Jan 1 to {last.strftime('%b %d')}, {y-1}", f"${pytd[0]:,.0f}"),
         ("Revenue YTD YoY %", f"{y}", f"{(ytd[0]-pytd[0])/pytd[0]:+.1%}"),
         ("Revenue", f"{y-1}", f"${full_prev[0]:,.0f}"),
+        ("Revenue PY", f"{lm_name} row of the Trends matrix", f"${lm_py[0]:,.0f}"),
+        ("Revenue YoY %", f"{lm_name} row of the Trends matrix", f"{(lm[0]-lm_py[0])/lm_py[0]:+.1%}"),
+        ("Revenue PY, Revenue YoY %", "Total row of the Trends matrix", "blank (no full prior year to compare)"),
         ("Gross Profit Rolling 12M", f"12 months to {last}", f"${r12[1]:,.0f}"),
         ("Revenue Rolling 12M", f"12 months to {last}", f"${r12[0]:,.0f}"),
         ("GP % Rolling 12M", f"12 months to {last}", f"{r12[1]/r12[0]:.1%}"),

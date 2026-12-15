@@ -3,10 +3,10 @@
   "name": "pageTitle",
   "position": {
     "x": 24,
-    "y": 12,
+    "y": 18,
     "z": 0,
-    "width": 760,
-    "height": 44,
+    "width": 840,
+    "height": 40,
     "tabOrder": 0
   },
   "visual": {
@@ -22,7 +22,9 @@
                     "value": "Customers: who buys, who has gone quiet",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "20pt"
+                      "fontSize": "18pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "color": "#1F2937"
                     }
                   }
                 ]

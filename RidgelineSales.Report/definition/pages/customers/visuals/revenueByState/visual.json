@@ -3,10 +3,10 @@
   "name": "revenueByState",
   "position": {
     "x": 24,
-    "y": 312,
+    "y": 272,
     "z": 8000,
-    "width": 300,
-    "height": 390,
+    "width": 320,
+    "height": 424,
     "tabOrder": 8000
   },
   "visual": {

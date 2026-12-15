@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiGpPct12",
   "position": {
-    "x": 768,
-    "y": 68,
+    "x": 771,
+    "y": 80,
     "z": 5000,
-    "width": 236,
-    "height": 100,
+    "width": 233,
+    "height": 96,
     "tabOrder": 5000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.GP % Rolling 12M",
-              "nativeQueryRef": "GP % Rolling 12M"
+              "nativeQueryRef": "GP % Rolling 12M",
+              "displayName": "Gross margin, last 12 months"
             }
           ]
         }

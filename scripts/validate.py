@@ -3,8 +3,10 @@
 1. Every JSON file parses.
 2. Report files validate against Microsoft's published PBIR JSON schemas
    (fetched once from github.com/microsoft/json-schemas into .schema-cache/).
-3. Every table, column and measure a visual uses exists in the TMDL model.
-4. Every measure in the model has a description and a display folder.
+3. The report theme validates against Microsoft's report theme schema
+   (fetched once from github.com/microsoft/powerbi-desktop-samples).
+4. Every table, column and measure a visual uses exists in the TMDL model.
+5. Every measure in the model has a description and a display folder.
 
 The TMDL itself is checked with Microsoft's own parser in tools/TmdlCheck (needs .NET 8).
     python scripts/validate.py
@@ -61,6 +63,29 @@ def validate_schemas(files: list[Path]) -> int:
             fail(f"{f.relative_to(ROOT)}: {'/'.join(map(str, e.absolute_path))}: {e.message[:200]}")
         checked += 1
     return checked
+
+
+THEME_SCHEMA = ("https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/"
+                "Report%20Theme%20JSON%20Schema/reportThemeSchema-2.149.json")
+
+
+def validate_theme() -> int:
+    try:
+        from jsonschema import validators
+    except ImportError:
+        print("  (skipped theme check: pip install jsonschema)")
+        return 0
+    cached = CACHE / "reportThemeSchema-2.149.json"
+    if not cached.exists():
+        CACHE.mkdir(exist_ok=True)
+        cached.write_bytes(urllib.request.urlopen(THEME_SCHEMA, timeout=30).read())
+    schema = json.loads(cached.read_text())
+    themes = sorted((ROOT / "RidgelineSales.Report" / "StaticResources" / "RegisteredResources").glob("*.json"))
+    for f in themes:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        for e in validators.validator_for(schema)(schema).iter_errors(doc):
+            fail(f"{f.relative_to(ROOT)}: {'/'.join(map(str, e.absolute_path))}: {e.message[:200]}")
+    return len(themes)
 
 
 def model_fields() -> dict[str, set[str]]:
@@ -126,6 +151,7 @@ def main() -> int:
     print(f"  {len(json_files)} JSON files parse")
     n = validate_schemas(json_files)
     print(f"  {n} files checked against Microsoft's schemas")
+    print(f"  {validate_theme()} report theme checked against Microsoft's theme schema")
     fields = model_fields()
     print(f"  model: {len(fields)} tables, {sum(len(v) for v in fields.values())} fields")
     refs = check_field_refs([f for f in json_files if "visuals" in f.parts], fields)

@@ -54,6 +54,7 @@ The measures live in one `_Measures` table, in seven folders: Revenue and Margin
       )
   ```
 
+- **Prior-year figures that only compare like with like.** `Revenue PY`, `Gross Profit PY` and `GP % PY` return blank unless the whole prior period is inside the sales history, and they stop on the same day last year. So the matrix total shows no year-over-year change instead of comparing two years of sales with one, and a part-finished year is measured against the same part of last year.
 - **Rolling 12 months that never show a partial year.** `Revenue Rolling 12M` and `Gross Profit Rolling 12M` end at the last sale, not at the end of the calendar, and return blank until a full 12 months exist.
 - **Customers at risk.** Customers who bought in the 12 months before the period end but not in the last 90 days, using set logic:
 
@@ -77,6 +78,10 @@ Two example roles, which you can try with **Modeling > View as**:
 - **Sales Rep (own data):** `'Sales Rep'[Rep Email] = USERPRINCIPALNAME()`. Each rep sees only their own sales and orders.
 - **Great Lakes Region:** `'Sales Rep'[Rep Region] = "Great Lakes"`. A regional manager's view.
 
+## Report design
+
+Every page sits on the same grid: a title and a quiet "made-up data through" note, a row of five KPI cards, then the charts on 24 px margins with 16 px gaps. The look lives in one theme file (`RidgelineTheme.json`): white cards with rounded borders on a light gray page, one muted color palette, the same title and axis fonts everywhere, light gridlines, legends on top, and banded tables. Filters are dropdowns so every year and region stays reachable, and the trend charts use a continuous month axis so the full history shows without scrolling.
+
 ## How to open it
 
 You need Power BI Desktop on Windows. If your version still lists them under **File > Options and settings > Options > Preview features**, turn on "Power BI Project (.pbip) save option" and "Store reports using enhanced metadata format (PBIR)".
@@ -88,9 +93,9 @@ You need Power BI Desktop on Windows. If your version still lists them under **F
 
 ## What was checked, and how
 
-- `python scripts/validate.py` parses every JSON file, validates the report files against Microsoft's published PBIR JSON schemas, checks that every table, column and measure a visual uses exists in the model, and checks that every measure has a description and a display folder.
+- `python scripts/validate.py` parses every JSON file, validates the report files against Microsoft's published PBIR JSON schemas, validates the theme against Microsoft's report theme schema, checks that every table, column and measure a visual uses exists in the model, and checks that every measure has a description and a display folder.
 - `dotnet run --project tools/TmdlCheck -- RidgelineSales.SemanticModel/definition` loads the model with Microsoft's own TMDL reader (Microsoft.AnalysisServices), lists tables, relationships and roles, and runs the model's own validation. It also round-trips the model back to TMDL.
-- `python scripts/expected_values.py` recomputes the headline numbers from the CSVs.
+- `python scripts/expected_values.py` recomputes the headline numbers from the CSVs, including the latest month's prior-year figures in the Trends matrix.
 
 These checks don't run DAX or Power Query, so the final proof is a Refresh in Power BI Desktop.
 

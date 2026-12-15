@@ -3,10 +3,10 @@
   "name": "revenueByMonth",
   "position": {
     "x": 24,
-    "y": 180,
+    "y": 192,
     "z": 7000,
-    "width": 760,
-    "height": 260,
+    "width": 800,
+    "height": 250,
     "tabOrder": 7000
   },
   "visual": {
@@ -67,6 +67,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Date"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "visualContainerObjects": {

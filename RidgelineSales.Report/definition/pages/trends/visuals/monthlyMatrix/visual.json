@@ -3,10 +3,10 @@
   "name": "monthlyMatrix",
   "position": {
     "x": 24,
-    "y": 380,
+    "y": 386,
     "z": 4000,
     "width": 1232,
-    "height": 322,
+    "height": 310,
     "tabOrder": 4000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Date.Year Month",
-              "nativeQueryRef": "Year Month"
+              "nativeQueryRef": "Year Month",
+              "displayName": "Month"
             }
           ]
         },
@@ -59,7 +60,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue PY",
-              "nativeQueryRef": "Revenue PY"
+              "nativeQueryRef": "Revenue PY",
+              "displayName": "Revenue last year"
             },
             {
               "field": {
@@ -73,7 +75,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue YoY %",
-              "nativeQueryRef": "Revenue YoY %"
+              "nativeQueryRef": "Revenue YoY %",
+              "displayName": "Revenue vs last year"
             },
             {
               "field": {
@@ -101,7 +104,8 @@
                 }
               },
               "queryRef": "_Measures.GP %",
-              "nativeQueryRef": "GP %"
+              "nativeQueryRef": "GP %",
+              "displayName": "Gross margin"
             },
             {
               "field": {
@@ -115,7 +119,8 @@
                 }
               },
               "queryRef": "_Measures.GP % Change (pts)",
-              "nativeQueryRef": "GP % Change (pts)"
+              "nativeQueryRef": "GP % Change (pts)",
+              "displayName": "Margin change (pts)"
             },
             {
               "field": {
@@ -129,7 +134,8 @@
                 }
               },
               "queryRef": "_Measures.Booked Amount",
-              "nativeQueryRef": "Booked Amount"
+              "nativeQueryRef": "Booked Amount",
+              "displayName": "Booked"
             },
             {
               "field": {
@@ -157,7 +163,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue 3M Avg",
-              "nativeQueryRef": "Revenue 3M Avg"
+              "nativeQueryRef": "Revenue 3M Avg",
+              "displayName": "Revenue, 3-month avg"
             }
           ]
         }

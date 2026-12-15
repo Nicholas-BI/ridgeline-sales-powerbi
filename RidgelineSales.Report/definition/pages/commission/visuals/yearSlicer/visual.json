@@ -3,10 +3,10 @@
   "name": "yearSlicer",
   "position": {
     "x": 24,
-    "y": 180,
+    "y": 192,
     "z": 7000,
-    "width": 300,
-    "height": 90,
+    "width": 320,
+    "height": 64,
     "tabOrder": 7000
   },
   "visual": {
@@ -33,8 +33,21 @@
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
         {
           "properties": {
             "show": {
@@ -48,6 +61,21 @@
               "expr": {
                 "Literal": {
                   "Value": "'Year'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

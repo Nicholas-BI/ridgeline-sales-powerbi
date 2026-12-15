@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpiGp12",
   "position": {
-    "x": 520,
-    "y": 68,
+    "x": 522,
+    "y": 80,
     "z": 4000,
-    "width": 236,
-    "height": 100,
+    "width": 233,
+    "height": 96,
     "tabOrder": 4000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Gross Profit Rolling 12M",
-              "nativeQueryRef": "Gross Profit Rolling 12M"
+              "nativeQueryRef": "Gross Profit Rolling 12M",
+              "displayName": "Gross profit, last 12 months"
             }
           ]
         }

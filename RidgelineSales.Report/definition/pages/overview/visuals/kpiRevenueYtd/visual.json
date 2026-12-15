@@ -3,10 +3,10 @@
   "name": "kpiRevenueYtd",
   "position": {
     "x": 24,
-    "y": 68,
+    "y": 80,
     "z": 2000,
-    "width": 236,
-    "height": 100,
+    "width": 233,
+    "height": 96,
     "tabOrder": 2000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue YTD",
-              "nativeQueryRef": "Revenue YTD"
+              "nativeQueryRef": "Revenue YTD",
+              "displayName": "Revenue, year to date"
             }
           ]
         }

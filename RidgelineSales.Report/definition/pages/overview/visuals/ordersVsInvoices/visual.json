@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ordersVsInvoices",
   "position": {
-    "x": 646,
-    "y": 452,
+    "x": 648,
+    "y": 458,
     "z": 11000,
-    "width": 610,
-    "height": 250,
+    "width": 608,
+    "height": 238,
     "tabOrder": 11000
   },
   "visual": {
@@ -45,7 +45,8 @@
                 }
               },
               "queryRef": "_Measures.Booked Amount",
-              "nativeQueryRef": "Booked Amount"
+              "nativeQueryRef": "Booked Amount",
+              "displayName": "Booked"
             },
             {
               "field": {
@@ -59,7 +60,8 @@
                 }
               },
               "queryRef": "_Measures.Revenue",
-              "nativeQueryRef": "Revenue"
+              "nativeQueryRef": "Revenue",
+              "displayName": "Invoiced"
             }
           ]
         }
