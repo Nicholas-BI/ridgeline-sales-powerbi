@@ -4,6 +4,10 @@ A complete Power BI project for a made-up industrial distributor, saved in Power
 
 All of the data is made up. Ridgeline Supply, its customers, parts and reps don't exist.
 
+![Executive overview page of the Power BI report](docs/images/powerbi-overview.png)
+
+*Executive overview page. All data is made up.*
+
 ## What it shows
 
 | Page | What a sales manager gets from it |
@@ -12,6 +16,10 @@ All of the data is made up. Ridgeline Supply, its customers, parts and reps don'
 | Trends and margin | Rolling 12-month revenue and gross profit, monthly margin against the rolling margin, a month-by-month matrix with prior year, change, book-to-bill and a 3-month average |
 | Customers | Active customers, revenue per customer, top-10 concentration, revenue by state, and a ranked customer table with YTD change, margin, price realization and days since the last order |
 | Rep commission | Commission year to date, commission ready to pay against commission on hold (reps missing from the CRM roster), clawback from credit memos, and a rep scorecard |
+
+| Trends and margin | Customers | Rep commission |
+|---|---|---|
+| ![Trends and margin page](docs/images/powerbi-trends.png) | ![Customers page](docs/images/powerbi-customers.png) | ![Rep commission page](docs/images/powerbi-commission.png) |
 
 ## The model
 
@@ -111,6 +119,7 @@ RidgelineSales.SemanticModel/        the model in TMDL: tables, measures, relati
 RidgelineSales.Report/               the report in PBIR: pages, visuals, theme
 data/                                the made-up CSVs
 docs/expected-values.md              numbers to check the report against
+docs/images/                         report screenshots
 scripts/                             export, report builder, validation, Set-DataFolder.ps1
 tools/TmdlCheck/                     small .NET tool that loads the model with Microsoft's TMDL reader
 ```
