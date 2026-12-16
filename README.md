@@ -1,5 +1,7 @@
 # Ridgeline Sales: a Power BI sales and commission report
 
+**Power BI · DAX · PBIP/TMDL** · [Project write-up](https://nicholas-bi.github.io/portfolio-site/projects/powerbi-report.html) · Part of [Nicholas Kimber's portfolio](https://nicholas-bi.github.io/portfolio-site/)
+
 A complete Power BI project for a made-up industrial distributor, saved in Power BI's text-based **PBIP** format so every part of it can be read and reviewed in Git: the star-schema semantic model (TMDL), 52 documented DAX measures, row-level security, and a four-page report (PBIR).
 
 All of the data is made up. Ridgeline Supply, its customers, parts and reps don't exist.
@@ -127,3 +129,7 @@ tools/TmdlCheck/                     small .NET tool that loads the model with M
 ---
 
 Part of the portfolio of Nicholas Kimber, systems analyst and Power BI developer: [project write-up](https://nicholas-bi.github.io/portfolio-site/projects/powerbi-report.html) · [portfolio site](https://nicholas-bi.github.io/portfolio-site/).
+
+## Author
+
+Built by Nicholas Kimber, systems analyst and Power BI developer. More projects and my resume are on my [portfolio site](https://nicholas-bi.github.io/portfolio-site/), and I'm on [LinkedIn](https://www.linkedin.com/in/nicholas-kimber-12b73a276).
