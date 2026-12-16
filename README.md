@@ -130,6 +130,10 @@ tools/TmdlCheck/                     small .NET tool that loads the model with M
 
 Part of the portfolio of Nicholas Kimber, systems analyst and Power BI developer: [project write-up](https://nicholas-bi.github.io/portfolio-site/projects/powerbi-report.html) · [portfolio site](https://nicholas-bi.github.io/portfolio-site/).
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ## Author
 
 Built by Nicholas Kimber, systems analyst and Power BI developer. More projects and my resume are on my [portfolio site](https://nicholas-bi.github.io/portfolio-site/), and I'm on [LinkedIn](https://www.linkedin.com/in/nicholas-kimber-12b73a276).
